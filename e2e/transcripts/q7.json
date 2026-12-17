@@ -1,0 +1,60 @@
+{
+  "question": "Triage our deliverability from the last week and give me a ranked fix list.",
+  "answer": "**Sample data.** This is MailMonitor's demo account for the fictional sender Northwind Outfitters. These aren't real results.\n\n**What's happening:** The 12/15 sale campaign (report 48211) reached 75% inbox. Gmail put 61.5% of it in spam (16 of 26 seeds) and Microsoft put 42.3% in spam (11 of 26). The 12/10 trail guide reached 96.7%. Today's base-layers test (48233) is still collecting, so I haven't judged it.\n\n**Fix first**\n1. **Find the server at 203.0.113.77 that sends as northwindoutfitters.example.**\n   - Why: it sent 2,291 messages this week that failed SPF and had no DKIM signature, so they failed DMARC. That is about 10% of that domain's mail, and the failures run every day from 12/10 to 12/16.\n   - How: check whether it's one of your own systems, such as a CRM, helpdesk or old server. If it is, add it to SPF and turn on DKIM signing. If it isn't, it's spoofing, and moving DMARC toward quarantine or reject will block it.\n   - Source: https://www.mailmonitor.com/dmarc/\n2. **Work out why 198.51.100.24 is on the Barracuda Reputation Block List.**\n   - Why: it was last listed on 12/15, the day of the sale send.\n   - How: look for a compromised server, a misconfiguration, an unsecured contact form or high complaint rates. Fix the cause first, then submit Barracuda's removal form. Barracuda says approval often means delisting in less than a day.\n   - Source: https://www.mailmonitor.com/sos-how-to-delist-from-barracuda/\n3. **Fix Gmail's spam placement.**\n   - Why: 61.5% of seeds went to spam. Items 1 and 2 are the likely causes.\n   - How: once those are fixed, send smaller batches to your most engaged subscribers. Check Google Postmaster Tools.\n   - Source: https://www.mailmonitor.com/repair-a-bad-domain-reputation-with-gmail/\n4. **Investigate Microsoft (Outlook/Hotmail) throttling and spam placement.**\n   - Why: 42.3% of seeds went to spam. Delivery took 3h 6m, while Yahoo took 6m and Apple 2m. That slow delivery points to a reputation problem at Microsoft.\n   - How: check your bounce logs for 4xx deferrals or 550 5.7.1 blocks, and check SNDS. Don't switch IPs or domains to get around it.\n   - Source: https://www.mailmonitor.com/remove-ip-from-hotmail-blocklist/\n\n**Then**\n5. **Rework the sale email's content.** SpamAssassin scored it 3.4, under the spam threshold of 5, but it's adding to the problem.\n   - `MONEY_BACK` (2.486) fires on refund or guarantee-style wording.\n   - `HTML_IMAGE_RATIO_02` (0.805) means too many images for the amount of text.\n   - `MIME_HTML_ONLY` means there's no plain-text version.\n   - Rewrite the offer wording, add more text, and send a plain-text part.\n   - Source: https://www.mailmonitor.com/spam-filters/\n6. **Watch Cox.** One of 12 seeds (8.3%) never arrived. That's a single seed, so keep an eye on it before acting.\n\n**Later:** the news subdomain is clean, with 0 of 18,980 messages failing DMARC. Moving it from monitoring toward enforcement is a next step, not a cause of spam placement.\n\n**Check it worked:** After fixing items 1 and 2, re-run a seed test and re-check DMARC sources and blocklist status. Once 48233 finishes collecting, review it as well.\n\nFull inbox placement needs a seed test: mailmonitor.com",
+  "tools": [
+    {
+      "name": "Skill",
+      "input": {
+        "skill": "deliverability-triage"
+      }
+    },
+    {
+      "name": "list_seed_tests",
+      "input": {
+        "days": 7
+      }
+    },
+    {
+      "name": "get_blocklist_status",
+      "input": {}
+    },
+    {
+      "name": "get_dmarc_summary",
+      "input": {
+        "days": 7
+      }
+    },
+    {
+      "name": "get_inbox_placement",
+      "input": {
+        "reportID": 48211
+      }
+    },
+    {
+      "name": "get_spam_filter_scores",
+      "input": {
+        "reportID": 48211
+      }
+    },
+    {
+      "name": "get_delivery_timing",
+      "input": {
+        "reportID": 48211
+      }
+    },
+    {
+      "name": "get_dmarc_sources",
+      "input": {
+        "domainId": 7,
+        "days": 7
+      }
+    },
+    {
+      "name": "Read",
+      "input": {
+        "file_path": "/tmp/tmp.7B3CvHAGA2/.claude/skills/deliverability-triage/references/sources.md"
+      }
+    }
+  ],
+  "model": "claude-sonnet-5-5"
+}

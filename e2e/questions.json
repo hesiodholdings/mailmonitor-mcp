@@ -1,0 +1,9 @@
+[
+  {"id": "q1", "mode": "demo", "q": "Where did Tuesday's campaign land at Gmail and Outlook?"},
+  {"id": "q2", "mode": "demo", "q": "Are any of our sending IPs listed on a blocklist? If so, what should we do?"},
+  {"id": "q3", "mode": "demo", "q": "What failed DMARC this week, and from which source?"},
+  {"id": "q4", "mode": "demo", "q": "Our flash sale email did badly. Why did it go to spam, and what in the content hurt it?"},
+  {"id": "q5", "mode": "demo", "q": "Did our emails reach the Gmail Primary tab this week, or Promotions?"},
+  {"id": "q6", "mode": "public", "q": "Check hesiodholdings.com for me: is SPF, DKIM and DMARC set up right, and is the domain on any blocklists?"},
+  {"id": "q7", "mode": "demo", "skill": true, "q": "Triage our deliverability from the last week and give me a ranked fix list."}
+]

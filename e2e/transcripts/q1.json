@@ -1,0 +1,19 @@
+{
+  "question": "Where did Tuesday's campaign land at Gmail and Outlook?",
+  "answer": "**This is sample data from MailMonitor's demo account (the fictional sender Northwind Outfitters). It isn't your real results.**\n\nTuesday's campaign (Dec 15) was \"Winter Gear Sale: 30% off parkas\", report 48211. It landed like this:\n\n| Provider | Inbox | Spam | Missing |\n|---|---|---|---|\n| Gmail | 34.6% (9 of 26 seeds) | 61.5% (16) | 3.8% (1) |\n| Outlook/Hotmail | 53.8% (14 of 26 seeds) | 42.3% (11) | 3.8% (1) |\n\nBoth providers did badly. Gmail sent most of the campaign to spam. Outlook sent a bit under half. Overall inbox placement was 75%, and the other providers did much better: Apple and Spectrum/Roadrunner were at 100%, and Yahoo, AOL, Comcast and Cox were between 85% and 92%.\n\nThe Dec 10 trail guide campaign reached 96.7% inbox overall. That suggests something specific to this campaign, such as its content or its sending IP, caused the Gmail and Outlook problem.\n\nI can pull the spam filter scores for this campaign to look for content causes. I can also check the delivery timing, which would show whether either provider was throttling the mail.",
+  "tools": [
+    {
+      "name": "list_seed_tests",
+      "input": {
+        "days": 7
+      }
+    },
+    {
+      "name": "get_inbox_placement",
+      "input": {
+        "reportID": 48211
+      }
+    }
+  ],
+  "model": "claude-sonnet-5-5"
+}

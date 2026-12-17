@@ -1,0 +1,11 @@
+{
+  "question": "Are any of our sending IPs listed on a blocklist? If so, what should we do?",
+  "answer": "**Note: this is sample data from MailMonitor's demo account (the fictional sender Northwind Outfitters). No real account is connected, so these aren't your actual results.**\n\n**Result:** 1 of the 3 monitored IPs was listed in the last 30 days.\n\n| IP | Blocklist | Last seen |\n|---|---|---|\n| 198.51.100.24 | Barracuda Reputation Block List (b.barracudacentral.org) | 2026-12-15 |\n\nThe other two IPs, 198.51.100.23 and 203.0.113.40, had no hits.\n\n**What to do about 198.51.100.24**\n\n1. **Find the cause before you request removal.** Barracuda lists IPs for spam complaints, spam-trap hits, sudden volume spikes, or a compromised account or server. If you delist without fixing the cause, the IP usually gets relisted.\n   - Check which campaigns or systems sent from that IP around 12/13–12/15.\n   - Look for a compromised mailbox or app, or an open relay.\n   - Review list quality: old addresses, purchased lists, and bounce rates.\n2. **Check authentication.** Confirm SPF includes this IP, DKIM is signing, and DMARC is passing for mail sent from it. Failures could mean misconfiguration or spoofing.\n3. **Request delisting.** Barracuda has a self-service removal form at barracudacentral.org/rbl/removal-request. Their listings often expire on their own, but requesting removal is faster.\n4. **Reduce load on the IP meanwhile.** Move critical transactional mail to the clean IPs (.23 or 203.0.113.40) if your setup allows it. Throttle the volume that stays on the listed IP.\n5. **Monitor afterward.** Set up a DNSBL alert so you hear about a relisting quickly. I can show you the available alert options.\n\nI can also check inbox placement on recent campaigns to see whether the listing affected delivery. Do you want me to do that?",
+  "tools": [
+    {
+      "name": "get_blocklist_status",
+      "input": {}
+    }
+  ],
+  "model": "claude-sonnet-5-5"
+}

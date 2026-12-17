@@ -1,0 +1,27 @@
+{
+  "name": "mailmonitor-mcp",
+  "version": "0.1.0",
+  "description": "MailMonitor for AI assistants: an MCP server for MailMonitor seed-test reports, inbox placement, blocklists, alerts and DMARC, plus free public SPF/DKIM/DMARC/blocklist checks.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "mailmonitor-mcp": "./dist/cli.js" },
+  "main": "./dist/server.js",
+  "files": ["dist", "skills", "README.md", "LICENSE", "NOTICE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js",
+    "start:http": "node dist/cli.js --http"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "question": "What failed DMARC this week, and from which source?",
+  "answer": "**Note: this is sample data from MailMonitor's demo account (the fictional sender Northwind Outfitters). It isn't your real data.**\n\n**Source of the DMARC failures: one IP, 203.0.113.77**\n\nOver Dec 10–16, 2,291 of 21,571 messages (about 10.6%) from `northwindoutfitters.example` failed DMARC. All of them came from 203.0.113.77.\n\n| Detail | Value |\n|---|---|\n| SPF | fail (domain `northwindoutfitters.example`) |\n| DKIM | none (the mail wasn't signed) |\n| DMARC | fail |\n| Daily volume | 290–390 messages, steady every day |\n\nThe subdomain `news.northwindoutfitters.example` had 0 failures out of 18,980 messages.\n\n**What this likely means**\n\nThe IP fails SPF and sends unsigned mail, and it sends a steady volume daily. That pattern usually means a legitimate service that was never set up properly. Examples are a CRM, a billing or helpdesk tool, or an old server. Spoofing is the other possibility, but spoofing is usually less regular.\n\n**Next steps**\n1. Identify what 203.0.113.77 is, using a reverse DNS lookup, your own sending systems, or a WHOIS lookup.\n2. If it's yours, add it to your SPF record and turn on DKIM signing for that service.\n3. If you don't recognize it, treat it as spoofing. Move your DMARC policy toward `p=quarantine` or `p=reject` once your legitimate sources are clean.\n\n**Other sources (no action needed)**\n- 198.51.100.23 (17,151 messages) passes SPF, DKIM and DMARC.\n- 203.0.113.40 (2,075 messages) passes SPF, DKIM and DMARC.\n- 192.0.2.55 (54 messages) fails SPF because it comes from `forwarder.example`, which looks like email forwarding. DKIM still passes, so DMARC passes.",
+  "tools": [
+    {
+      "name": "get_dmarc_summary",
+      "input": {
+        "days": 7
+      }
+    },
+    {
+      "name": "get_dmarc_sources",
+      "input": {
+        "domainId": 7,
+        "days": 7
+      }
+    }
+  ],
+  "model": "claude-sonnet-5-5"
+}

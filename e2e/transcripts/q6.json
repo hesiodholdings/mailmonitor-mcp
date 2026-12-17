@@ -1,0 +1,19 @@
+{
+  "question": "Check hesiodholdings.com for me: is SPF, DKIM and DMARC set up right, and is the domain on any blocklists?",
+  "answer": "**hesiodholdings.com looks correctly set up for authentication, and I found no blocklist listings. The blocklist check couldn't test your real sending IPs, though.**\n\n**SPF: OK**\n- The record is `v=spf1 include:spf.protection.outlook.com -all`.\n- It authorizes Microsoft 365 only, and `-all` rejects everyone else.\n- It uses 1 of the 10 allowed DNS lookups.\n\n**DKIM: OK**\n- Both Microsoft 365 selectors, `selector1` and `selector2`, publish 2048-bit RSA keys.\n\n**DMARC: OK**\n- The policy is `p=quarantine; pct=100`, so mail that fails is quarantined.\n- Aggregate and forensic reports go to haley@hesiodholdings.com.\n- Alignment is strict (`adkim=s; aspf=s`). Anything sent through a third-party service on a subdomain, such as a newsletter tool or CRM, will fail DMARC unless it signs with the exact domain. If you add senders like that, relax this to `r` or set them up carefully.\n- Once the reports show only legitimate sources passing, consider moving to `p=reject`.\n\n**MX: OK**\n- Mail goes to Microsoft 365 (`hesiodholdings-com.mail.protection.outlook.com`).\n\n**Blocklists: nothing found, but the check was limited**\n- The domain's DNS lists no sending IPs of its own. That's normal for Microsoft 365, because its IPs are shared.\n- Only SpamCop, PSBL and UCEPROTECT were checked. Spamhaus was not, because it needs a Data Query Service key.\n- To check the IP your mail actually goes out from, take it from the first `Received` header of a delivered message. I can run the check on that IP.\n\nPassing these checks means your mail can authenticate. It doesn't tell you where mail lands, because that also depends on reputation and content.\n\nFull inbox placement needs a seed test: mailmonitor.com",
+  "tools": [
+    {
+      "name": "check_domain_authentication",
+      "input": {
+        "domain": "hesiodholdings.com"
+      }
+    },
+    {
+      "name": "check_domain_blocklists",
+      "input": {
+        "domain": "hesiodholdings.com"
+      }
+    }
+  ],
+  "model": "claude-sonnet-5-5"
+}

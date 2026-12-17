@@ -1,0 +1,7 @@
+node_modules
+dist
+*.log
+.env
+coverage
+e2e/transcripts/*.jsonl
+e2e/transcripts/*.err

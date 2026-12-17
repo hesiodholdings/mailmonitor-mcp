@@ -1,0 +1,31 @@
+{
+  "question": "Our flash sale email did badly. Why did it go to spam, and what in the content hurt it?",
+  "answer": "**Note: this is sample data from MailMonitor's demo account (fictional sender Northwind Outfitters), not your real results.**\n\nThe flash sale email is report 48177, \"LAST CHANCE!!! Flash sale ends tonight\", sent 2026-12-08. Only 44% of the seed copies reached the inbox. 54% went to spam and 2% never arrived.\n\n**Where it landed**\n\n| Provider | Inbox | Spam |\n|---|---|---|\n| Gmail | 15% | 81% |\n| Outlook/Hotmail | 23% | 73% |\n| AOL | 46% | 54% |\n| Cox | 50% | 42% (8% missing) |\n| Yahoo | 58% | 42% |\n| Comcast | 58% | 42% |\n| Spectrum/Roadrunner | 67% | 33% |\n| Apple | 75% | 25% |\n\nGmail and Outlook were hit hardest.\n\n**What in the content hurt it**\n\nSpamAssassin scored it 6.3. A score of 5 or more is usually treated as spam. The rules that fired were:\n- **MONEY_BACK (+2.49)** is the biggest single factor. It's triggered by money-back or refund-style wording in the body. Look for phrases like \"money back,\" \"guarantee,\" or \"full refund.\"\n- **HTML_IMAGE_RATIO_02 (+0.81)** means the email is too image-heavy and has too little text.\n- **URIBL_GREY (+0.42)** means a link domain appears on a greylist. Check which domains your links and tracking URLs use.\n- **SUBJ_ALL_CAPS (+0.5)** comes from the subject line, \"LAST CHANCE!!!\", which is capitalized and has multiple exclamation marks.\n- **MIME_HTML_ONLY (+0.1)** means there was no plain-text part.\n- **HTML_FONT_LOW_CONTRAST** is a minor flag. It suggests some text is hard to read against its background.\n\nOther filters agreed:\n- Barracuda scored it 3.86.\n- Symantec scored it 5.8 against a threshold of 7. It was close to the line and flagged the same rules.\n- Cloudmark marked it SUSPECT.\n\n**Authentication isn't the problem.** DKIM was signed and valid, which is why the DKIM_VALID rule scored slightly negative. The cause is the content, not a failure to authenticate.\n\n**Delivery was slow at Outlook.** Copies took 4 hours to arrive, from 22:00 to 02:03. That usually means Microsoft was throttling or deferring the mail. For a \"ends tonight\" email, that delay matters on its own. Gmail took 1.5 hours and Yahoo 1.2 hours. The other providers took under 10 minutes.\n\n**Fixes to try**\n1. Rewrite the subject line in normal case with at most one exclamation mark. For example: \"Flash sale ends tonight: 30% off.\"\n2. Remove or rephrase the money-back or guarantee wording.\n3. Add more real text and cut the image share. Don't send one big image.\n4. Add a plain-text alternative part.\n5. Check the link and tracking domains, and swap any that are greylisted.\n6. Fix the low-contrast text.\n7. Re-run a seed test before the next send.\n\nFor comparison, your \"Your December trail guide\" email got 97% inbox placement. The same sender and domain delivered well, so the content is what changed.\n\nI can also check your domain's SPF and DMARC, or look at blocklists, if you want to rule those out.",
+  "tools": [
+    {
+      "name": "list_seed_tests",
+      "input": {
+        "days": 30
+      }
+    },
+    {
+      "name": "get_inbox_placement",
+      "input": {
+        "reportID": 48177
+      }
+    },
+    {
+      "name": "get_spam_filter_scores",
+      "input": {
+        "reportID": 48177
+      }
+    },
+    {
+      "name": "get_delivery_timing",
+      "input": {
+        "reportID": 48177
+      }
+    }
+  ],
+  "model": "claude-sonnet-5-5"
+}

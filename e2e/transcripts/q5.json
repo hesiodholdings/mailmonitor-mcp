@@ -1,0 +1,13 @@
+{
+  "question": "Did our emails reach the Gmail Primary tab this week, or Promotions?",
+  "answer": "**Note: this is sample data from MailMonitor's demo account (the fictional sender Northwind Outfitters). It isn't your real account.** No MailMonitor login is configured. To see real results, set `MAILMONITOR_USERNAME` and `MAILMONITOR_PASSWORD`.\n\nIn the sample data for the past 7 days, 2 of 3 test emails went to Promotions and 1 went to Primary.\n\n| Date | Subject | From | Gmail tab |\n|---|---|---|---|\n| 2026-12-17 | New arrivals: merino base layers | news@ | Promotions |\n| 2026-12-15 | Winter Gear Sale: 30% off parkas | deals@ | Promotions |\n| 2026-12-10 | Your December trail guide | news@ | Primary |\n\nThe two sales-style emails landed in Promotions. The one that read like a guide landed in Primary. The sample is only three emails sent to a single test address, so it shows a pattern but doesn't prove one.\n\nI can also check inbox versus spam placement for a specific campaign if you'd like.",
+  "tools": [
+    {
+      "name": "get_gmail_tab_placement",
+      "input": {
+        "days": 7
+      }
+    }
+  ],
+  "model": "claude-sonnet-5-5"
+}
