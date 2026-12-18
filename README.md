@@ -1,13 +1,13 @@
-# MailMonitor for AI assistants
+# MailMonitor MCP server
 
-An MCP server that lets Claude, ChatGPT, Cursor and other AI assistants answer deliverability questions from MailMonitor data, in plain English:
+Seed tests, inbox placement, blocklists, alerts and DMARC from the MailMonitor API, as 12 read-only MCP tools over 16 endpoints, plus two free DNS-based checks and a triage skill. It answers questions like:
 
 - "Where did Tuesday's campaign land at Gmail and Outlook?"
 - "Are any of our sending IPs listed?"
 - "What failed DMARC this week, and from which source?"
 - "Why did the flash sale go to spam?"
 
-MCP (Model Context Protocol) is the standard way AI assistants connect to outside tools. This server is built to MailMonitor's published API (https://docs.mailmonitor.com/api-reference) and is **read-only**.
+The server is built to MailMonitor's published API (https://docs.mailmonitor.com/api-reference) and is **read-only**.
 
 > Sample built by Hesiod Holdings for MailMonitor. Not an official MailMonitor product.
 
@@ -19,7 +19,7 @@ MCP (Model Context Protocol) is the standard way AI assistants connect to outsid
 | Data | A built-in sample account for a fictional sender, **Northwind Outfitters**: six campaigns with mixed placement, one IP on a blocklist, and DMARC failures from one unauthorised source | Your MailMonitor account, through the API (HTTP Basic auth, the same login as the MailMonitor web app) |
 | Labelling | Every answer starts with **SAMPLE DATA** | "Live MailMonitor data (read-only API)" |
 
-Demo responses use the same JSON shapes as the real API, so what you see in demo mode is what live mode returns. MailMonitor must switch on API access for an account before live mode works (see "Metadata Service" in the API docs). Set `MAILMONITOR_MODE=demo` to force demo mode even when credentials are set.
+Demo responses use the JSON shapes in the published API docs. The live client is tested against mocked responses and has not been run against the live API. MailMonitor must switch on API access for an account before live mode works (see "Metadata Service" in the API docs). Set `MAILMONITOR_MODE=demo` to force demo mode even when credentials are set.
 
 The free domain checks (below) are real in both modes. They use public DNS only.
 
