@@ -28,7 +28,8 @@ The free domain checks (below) are real in both modes. They use public DNS only.
 You need Node.js 20 or later.
 
 ```bash
-# from the unzipped folder
+git clone https://github.com/hesiodholdings/mailmonitor-mcp.git
+cd mailmonitor-mcp
 npm install
 npm run build
 ```
@@ -73,7 +74,7 @@ npm run start:http          # serves http://127.0.0.1:3333/mcp
 
 Then expose it over HTTPS (any reverse proxy or tunnel) and add the `/mcp` URL as a custom connector. In ChatGPT this is done with developer mode turned on; in Claude.ai, under Settings → Connectors → Add custom connector. `HOST` and `PORT` change the bind address.
 
-The sample page has a hosted **demo-only** endpoint you can paste in to try it without installing anything (link on the page).
+To try it without installing anything, use the hosted **demo-only** endpoint: `https://mailmonitor-sample.vercel.app/mcp`. It runs on made-up sample data.
 
 Do not expose a server that has live credentials on a public URL: the HTTP mode has no login of its own, so anyone with the URL could read the account. An official hosted version would add OAuth sign-in per customer.
 
